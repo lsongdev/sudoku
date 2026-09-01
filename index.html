@@ -1,82 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="zh-CN">
 <head>
-  <title>Liu Song’s Pages</title>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="description" content="homepage, blog, music and etc.">
-  <meta name="author" content="Lsong">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Liu Song’s Web">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>数独 · 静心一刻</title>
+  <meta name="description" content="一款清爽、专注的在线数独小游戏，支持多种难度、笔记和提示。">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta property="og:title" content="数独 · 静心一刻">
+  <meta property="og:description" content="每天一局，在数字之间找回专注。">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:creator" content="@song940">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" href="https://lsong.org/icon.svg">
-  <link rel="apple-touch-icon" sizes="128x128" type="image/png" href="https://lsong.org/icon-x128.png">
-  <link rel="apple-touch-icon" sizes="512x512" type="image/png" href="https://lsong.org/icon-x512.png">
   <link rel="stylesheet" href="index.css">
   <script type="module" src="index.js"></script>
 </head>
-
 <body>
-  <div class="container">
-    <header class="header">
-      <a href="/" class="heading">
-        <img src="https://lsong.org/icon.svg" alt="logo" class="logo" width="24">
-        <h1 prefix="Lsong’s " class="title">Pages</h1>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="." aria-label="数独首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>数独</span>
       </a>
-      <nav class="nav nav-bar">
-        <a href="//lsong.org">home</a>
-        <a href="//lsong.org/posts">blog</a>
-        <a href="//lsong.org/books">books</a>
-        <a href="//lsong.org/music">music</a>
-        <a href="//lsong.org/apps.html">apps</a>
-        <x-inbox></x-inbox>
-      </nav>
-      <hr />
+      <button class="icon-button sound-toggle" type="button" aria-label="开关音效" title="开关音效"><span aria-hidden="true">♪</span></button>
     </header>
-    <main class="content">
 
-      <section id="hello">
-        <h2>Hello 👋</h2>
-        <p class="headline">
-          Hi, I'm Liu Song, a full-stack developer with a passion for open-source software.
-          I have experience in web and mobile development, as well as a background in embedded systems and network
-          protocols.
-          I enjoy writing tech <a href="//lsong.org/posts">blogs</a> and developing <a href="//lsong.org/apps.html">applications</a> in my spare time.
-          Proficient in Node.js, Golang, and server operations, I'm always eager to learn more and contribute to the
-          community.
-          Check out my GitHub <a href="https://github.com/song940">@song940</a> for some of my projects and feel free to connect
-          with me to discuss ideas.
-          When I'm not coding, I enjoy listening to <a href="//lsong.org/music">music</a> and playing <a href="//lsong.org/games">games</a>.
-        </p>
+    <main class="game-wrap">
+      <section class="intro">
+        <p class="eyebrow">SUDOKU</p>
+        <h1>静心一刻</h1>
+        <p>在数字之间，找回专注。</p>
       </section>
 
-      <section id="app"></section>
+      <section class="game-card" aria-label="数独游戏">
+        <div class="game-meta">
+          <label class="difficulty-control"><span>难度</span><select id="difficulty" aria-label="选择难度"><option value="easy">简单</option><option value="medium" selected>中等</option><option value="hard">困难</option></select></label>
+          <div class="timer" aria-label="用时"><span class="clock-icon" aria-hidden="true"></span><span id="timer">00:00</span></div>
+          <button id="pause-btn" class="text-button" type="button">暂停</button>
+        </div>
 
-      <hr />
-      <section id="subscribe" class="subscribe">
-        <h2>Subscribe</h2>
-        <p>Join our occasional newsletter for product launches, availability, job openings, and news:</p>
-        <form action="https://formspree.io/song940@gmail.com" method="post">
-          <input class="input" type="email" id="email" name="email" required placeholder="email address">
-          <button class="button" type="submit">Submit</button>
-        </form>
+        <div class="board-shell">
+          <div id="board" class="sudoku-board" role="grid" aria-label="9乘9数独棋盘"></div>
+          <div id="pause-overlay" class="pause-overlay" hidden>
+            <button id="resume-btn" type="button" aria-label="继续游戏"><span aria-hidden="true">▶</span></button>
+            <strong>游戏已暂停</strong><small>慢慢来，好答案值得等待</small>
+          </div>
+        </div>
+
+        <div class="number-pad" aria-label="数字键盘">
+          <button type="button" data-number="1">1</button><button type="button" data-number="2">2</button><button type="button" data-number="3">3</button><button type="button" data-number="4">4</button><button type="button" data-number="5">5</button><button type="button" data-number="6">6</button><button type="button" data-number="7">7</button><button type="button" data-number="8">8</button><button type="button" data-number="9">9</button>
+        </div>
+
+        <div class="tool-row">
+          <button id="erase-btn" class="tool-button" type="button"><span class="tool-icon eraser-icon" aria-hidden="true"></span><span>擦除</span></button>
+          <button id="notes-btn" class="tool-button" type="button"><span class="tool-icon pencil-icon" aria-hidden="true"></span><span>笔记</span><b id="notes-status">关</b></button>
+          <button id="hint-btn" class="tool-button" type="button"><span class="tool-icon bulb-icon" aria-hidden="true"></span><span>提示</span><b id="hint-count">3</b></button>
+          <button id="new-game-btn" class="new-game-button" type="button">新游戏</button>
+        </div>
+
+        <div class="status-line" aria-live="polite"><span id="mistakes">错误 0 / 3</span><span id="status-message">选择一个空格开始</span></div>
       </section>
+      <p class="daily-quote">“耐心是智慧的另一种名字。”</p>
     </main>
-    <footer class="footer">
-      <hr />
-      Liu Song
-      <address>
-        <a href="mailto:hi@lsong.org">hi@lsong.org</a>
-      </address>
-      <a href="https://lsong.org">https://lsong.org</a>
-    </footer>
   </div>
-</body>
 
+  <dialog id="result-dialog" class="result-dialog">
+    <div class="result-icon" aria-hidden="true">✓</div><p class="eyebrow">COMPLETED</p><h2>漂亮，完成了！</h2>
+    <p>你用 <strong id="final-time">00:00</strong> 解开了这局数独。</p><button id="dialog-new-game" class="new-game-button" type="button">再来一局</button>
+  </dialog>
+</body>
 </html>
