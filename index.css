@@ -12,3 +12,41 @@
 @keyframes nudge{35%{transform:translateX(-3px)}70%{transform:translateX(3px)}}@keyframes hintGlow{0%,100%{box-shadow:inset 0 0 0 2px var(--sage)}50%{box-shadow:inset 0 0 0 3px #93aa71}}
 @media(prefers-color-scheme:dark){:root{--paper:#18211f;--card:#202a27;--ink:#e4e9e5;--muted:#99a49f;--line:#3b4844;--strong-line:#71807b;--sage:#91afa6;--sage-dark:#b5d1c8;--sage-pale:#344b45;--sage-soft:#283833;--rust:#ef9a83;--same:#3b534c;--error-bg:#4a302c;--quote:#7f8c87;--glow:rgba(112,143,133,.11);--texture:rgba(208,225,218,.018);--card-surface:rgba(29,39,36,.94);--pause-surface:rgba(24,33,31,.94);--shadow:0 24px 70px rgba(0,0,0,.24)}.topbar{border-bottom-color:rgba(204,222,215,.1)}.game-card{border-color:rgba(204,222,215,.09)}.difficulty-control select{background:var(--card);color:var(--ink)}.new-game-button,.pause-overlay button{background:#53756c;border-color:#71958b;color:#fff}.new-game-button:hover{background:#63877d}.tool-button{color:var(--muted)}.icon-button:hover{background:rgba(145,175,166,.12)}}
 @media(max-width:560px){.topbar{height:62px;padding:0 20px}.game-wrap{padding:28px 12px 24px}.intro{margin-bottom:18px}.game-card{padding:16px 12px 18px}.game-meta{margin:0 3px 15px}.number-pad{gap:4px;margin:17px 0 13px}.tool-row{grid-template-columns:repeat(3,1fr)}.new-game-button{grid-column:1/-1;min-height:44px}.tool-button{min-height:43px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Keep controls with the board on short phone and standalone windows. */
+.page-shell{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.topbar{height:52px}
+.game-wrap{padding-block:16px 14px}
+.intro{margin-bottom:12px}
+.intro h1{font-size:28px}
+.intro>p:last-child,.daily-quote{margin-top:5px}
+.game-card{padding:clamp(8px,2vw,16px)}
+.game-meta{margin:0 0 8px;min-height:34px}
+.board-shell{width:min(100%,max(228px,calc(100svh - 355px)));margin-inline:auto}
+.sudoku-board{grid-template:repeat(9,minmax(0,1fr))/repeat(9,minmax(0,1fr))}
+.cell,.number-pad button{padding:0}
+.number-pad{gap:4px;margin:8px 0}
+.number-pad button{min-height:34px;aspect-ratio:auto}
+.tool-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.tool-row .new-game-button{grid-column:auto}
+.tool-button,.tool-row .new-game-button{font-size:12px;min-height:39px}
+.status-line{margin-top:8px}
+@media(max-width:560px),(max-height:740px){
+  .topbar{height:45px;padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+  .game-wrap{padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+  .intro{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .daily-quote{display:none}
+  .board-shell{width:min(100%,max(216px,calc(100svh - 200px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+}
+@media(max-width:370px){
+  .tool-icon{display:none}
+  .difficulty-control{gap:3px}
+  .difficulty-control select{padding-inline:4px 10px}
+}
+@media(orientation:landscape) and (max-height:560px) and (min-width:600px){
+  .game-wrap{width:min(100%,720px)}
+  .game-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:8px 12px;align-content:center}
+  .game-meta{grid-column:2;margin:0}.board-shell{grid-area:1/1/span 4;width:min(100%,max(140px,calc(100svh - 80px)))}
+  .number-pad,.tool-row,.status-line{grid-column:2;margin:0}
+  .number-pad{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

@@ -1,1 +1,29 @@
-{"name":"数独 · 静心一刻","short_name":"数独","description":"一款清爽、专注的在线数独小游戏。","id":"sudoku","start_url":".","display":"standalone","theme_color":"#f5f3ee","background_color":"#f5f3ee","categories":["games","puzzle"]}
+{
+  "name": "数独 · 静心一刻",
+  "short_name": "数独",
+  "description": "一款清爽、专注的在线数独小游戏。",
+  "id": "sudoku",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#f5f3ee",
+  "background_color": "#f5f3ee",
+  "categories": [
+    "games",
+    "puzzle"
+  ],
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
