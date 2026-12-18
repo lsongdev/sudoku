@@ -22,7 +22,7 @@
 .intro>p:last-child,.daily-quote{margin-top:5px}
 .game-card{padding:clamp(8px,2vw,16px)}
 .game-meta{margin:0 0 8px;min-height:34px}
-.board-shell{width:min(100%,max(228px,calc(100svh - 355px)));margin-inline:auto}
+.board-shell{width:min(100%,max(228px,calc(100svh - 395px)));margin-inline:auto}
 .sudoku-board{grid-template:repeat(9,minmax(0,1fr))/repeat(9,minmax(0,1fr))}
 .cell,.number-pad button{padding:0}
 .number-pad{gap:4px;margin:8px 0}
@@ -49,4 +49,48 @@
   .game-meta{grid-column:2;margin:0}.board-shell{grid-area:1/1/span 4;width:min(100%,max(140px,calc(100svh - 80px)))}
   .number-pad,.tool-row,.status-line{grid-column:2;margin:0}
   .number-pad{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* Modern mobile viewports exclude browser chrome; safe-area padding is counted in the shell once. */
+body,.page-shell{min-height:100dvh}
+@media (orientation:portrait) and (max-width:640px) {
+  html{overscroll-behavior-y:none}
+  body{min-width:0}
+  .page-shell{display:flex;flex-direction:column}
+  .topbar{flex:none;height:45px}
+  .game-wrap{flex:1;display:flex;flex-direction:column;padding-block:8px}
+  .game-card{
+    flex:1;display:grid;grid-template-rows:auto minmax(min-content,1fr) auto auto auto;
+    row-gap:clamp(5px,1.15dvh,10px);padding:clamp(8px,2.2vw,12px);border-radius:12px
+  }
+  .game-meta{margin:0}
+  .board-shell{
+    grid-row:2;align-self:center;
+    width:min(100%,max(168px,calc(100dvh - 208px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))
+  }
+  .status-line{grid-row:3;margin:0;gap:8px;align-items:center}
+  #mistakes{white-space:nowrap}
+  .number-pad{grid-row:4;margin:0;gap:4px}
+  .number-pad button{min-height:clamp(36px,6.2dvh,54px);border-radius:6px}
+  .tool-row{grid-row:5}
+  .tool-button,.tool-row .new-game-button{min-height:clamp(42px,6.5dvh,50px);border-radius:6px}
+}
+@media (orientation:landscape) and (max-height:560px) and (min-width:480px) {
+  html{overscroll-behavior-y:none}
+  .game-wrap{width:min(100%,720px)}
+  .game-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:6px 10px;align-content:center}
+  .game-meta{grid-column:2;margin:0}
+  .board-shell{grid-area:1/1/span 4;width:min(100%,max(142px,calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom))));align-self:center}
+  .number-pad,.tool-row,.status-line{grid-column:2;margin:0}
+  .number-pad{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (orientation:portrait) and (max-width:640px) {
+  .intro{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .daily-quote{display:none}
+}
+/* Tall phones have room for full-sized number keys instead of a strip of nine narrow targets. */
+@media (orientation:portrait) and (max-width:640px) and (min-height:760px) {
+  .board-shell{width:min(100%,max(204px,calc(100dvh - 318px - env(safe-area-inset-top) - env(safe-area-inset-bottom))))}
+  .number-pad{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .number-pad button{min-height:clamp(44px,6.1dvh,54px)}
 }
